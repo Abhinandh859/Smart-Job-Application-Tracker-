@@ -1,8 +1,295 @@
-smart-job-application-tracker/
-│
-├── index.html
-├── styles.css
-├── app.js
-├── README.md
-├── LICENSE
-└── .gitignore
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A modern job application tracker." />
+  <meta name="theme-color" content="#101828" />
+  <title>CareerTrack — Smart Job Application Tracker</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top">
+        <span class="brand-mark">C</span>
+        <span>Career<span class="brand-light">Track</span></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+
+      <nav class="nav-links">
+        <a class="nav-link active" href="#dashboard">▦ Dashboard</a>
+        <a class="nav-link" href="#applications">▤ Applications</a>
+        <a class="nav-link" href="#interviews">◷ Interviews</a>
+      </nav>
+
+      <div class="sidebar-tip">
+        <div class="tip-icon">✦</div>
+        <strong>Stay on track</strong>
+        <p>Small steps every day bring you closer to your next opportunity.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="avatar">CT</span>
+        <div>
+          <strong>My workspace</strong>
+          <small>Personal job search</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <span class="brand-mark">C</span> CareerTrack
+        </div>
+        <div class="topbar-right">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="button button-primary" id="addTopButton">
+            ＋ Add application
+          </button>
+        </div>
+      </header>
+
+      <section class="page-heading" id="dashboard">
+        <div>
+          <div class="eyebrow">YOUR CAREER, ORGANIZED</div>
+          <h1>Good things take <span>tracking.</span></h1>
+          <p>Keep every opportunity in one place and make your next move with confidence.</p>
+        </div>
+        <div class="heading-decoration">✳</div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Total applications</span>
+            <span class="stat-icon lavender">▤</span>
+          </div>
+          <strong id="totalCount">0</strong>
+          <small>Opportunities you're pursuing</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>In progress</span>
+            <span class="stat-icon blue">◷</span>
+          </div>
+          <strong id="progressCount">0</strong>
+          <small>Applied or interviewing</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Interviews</span>
+            <span class="stat-icon orange">✦</span>
+          </div>
+          <strong id="interviewCount">0</strong>
+          <small>Interview-stage opportunities</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Offers received</span>
+            <span class="stat-icon green">✓</span>
+          </div>
+          <strong id="offerCount">0</strong>
+          <small>Potential next chapters</small>
+        </article>
+      </section>
+
+      <section class="content-panel" id="applications">
+        <div class="panel-heading">
+          <div>
+            <div class="eyebrow">YOUR PIPELINE</div>
+            <h2>Job applications</h2>
+            <p>Manage and follow up on every opportunity.</p>
+          </div>
+          <button class="button button-primary" id="addPanelButton">
+            ＋ New application
+          </button>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search"
+              placeholder="Search role or company..."
+              aria-label="Search applications" />
+          </label>
+
+          <select id="statusFilter">
+            <option value="all">All statuses</option>
+            <option>Applied</option>
+            <option>Interview</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+          </select>
+
+          <select id="sortSelect">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="company">Company A–Z</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>POSITION</th>
+                <th>COMPANY</th>
+                <th>DATE APPLIED</th>
+                <th>STATUS</th>
+                <th>NEXT STEP</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="applicationsBody"></tbody>
+          </table>
+
+          <div class="empty-state" id="emptyState">
+            <div class="empty-illustration">▤</div>
+            <h3>No applications found</h3>
+            <p>Add your first job application to start building your pipeline.</p>
+            <button class="button button-primary" id="emptyAddButton">
+              ＋ Add application
+            </button>
+          </div>
+        </div>
+
+        <div class="table-footer">
+          <span id="resultCount">Showing 0 applications</span>
+          <div class="data-actions">
+            <button class="text-button" id="exportButton">
+              ↓ Export JSON
+            </button>
+            <label class="text-button import-label" for="importFile">
+              ↑ Import JSON
+            </label>
+            <input id="importFile" type="file"
+              accept="application/json,.json" hidden />
+          </div>
+        </div>
+      </section>
+
+      <section class="bottom-grid" id="interviews">
+        <article class="content-panel upcoming-panel">
+          <div class="panel-heading compact">
+            <div>
+              <div class="eyebrow">WHAT'S NEXT</div>
+              <h2>Upcoming interviews</h2>
+            </div>
+            <span class="calendar-icon">▦</span>
+          </div>
+          <div id="upcomingList" class="upcoming-list"></div>
+        </article>
+
+        <article class="content-panel tips-panel">
+          <div class="eyebrow">A LITTLE REMINDER</div>
+          <div class="quote-mark">“</div>
+          <h2>Consistency creates<br />opportunity.</h2>
+          <p>Follow up thoughtfully, prepare with intention, and remember that every application is progress.</p>
+          <div class="tip-line">
+            <span></span> Keep moving forward
+          </div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        Made to make your job search feel a little more manageable.
+        <span>CareerTrack</span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="applicationDialog" class="application-dialog">
+    <form id="applicationForm" method="dialog">
+      <div class="dialog-heading">
+        <div>
+          <div class="eyebrow">OPPORTUNITY DETAILS</div>
+          <h2 id="dialogTitle">Add application</h2>
+        </div>
+        <button type="button" class="close-button" id="closeDialog">×</button>
+      </div>
+
+      <input type="hidden" id="applicationId" />
+
+      <div class="form-grid">
+        <label class="field full">
+          Job title <span>*</span>
+          <input id="jobTitle" required maxlength="100"
+            placeholder="e.g. Operations Executive" />
+        </label>
+
+        <label class="field">
+          Company <span>*</span>
+          <input id="company" required maxlength="100"
+            placeholder="e.g. Acme Technologies" />
+        </label>
+
+        <label class="field">
+          Location
+          <input id="location" maxlength="100"
+            placeholder="e.g. Dubai, UAE / Remote" />
+        </label>
+
+        <label class="field">
+          Date applied <span>*</span>
+          <input id="dateApplied" type="date" required />
+        </label>
+
+        <label class="field">
+          Status
+          <select id="status">
+            <option>Applied</option>
+            <option>Interview</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+          </select>
+        </label>
+
+        <label class="field">
+          Interview date
+          <input id="interviewDate" type="date" />
+        </label>
+
+        <label class="field">
+          Next step
+          <input id="nextStep" maxlength="140"
+            placeholder="e.g. Follow up with recruiter" />
+        </label>
+
+        <label class="field full">
+          Job link
+          <input id="jobUrl" type="url" placeholder="https://..." />
+        </label>
+
+        <label class="field full">
+          Notes
+          <textarea id="notes" rows="3" maxlength="1500"
+            placeholder="Recruiter details, interview notes, salary range..."></textarea>
+        </label>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="button button-quiet" id="cancelDialog">
+          Cancel
+        </button>
+        <button type="submit" class="button button-primary">
+          Save application
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
